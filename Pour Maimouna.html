@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pour Maimouna</title>
+<meta name="claude:search" content="Carte romantique interactive en français, violette et blanche, féminine, avec un cœur 3D qui tourne, des nœuds, des perles et des paillettes. Une surprise avec boutons oui et non, une lettre douce en plusieurs étapes, puis la question « veux-tu réécrire l’histoire ? ». Ressemble à une déclaration d’amour ou une carte de retrouvailles animée.">
+<meta name="theme-color" content="#A471E8">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pour Maimouna">
+<meta property="og:description" content="Quelques mots, rien que pour toi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Quicksand:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg1:#fbf8ff; --bg2:#e6dafc; --pink:#A471E8; --pink2:#C3A0F3; --deep:#3d2a6e; --soft:#7660a8; --gold:#b79cf0;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;overflow:hidden;font-family:"Quicksand",system-ui,sans-serif;color:var(--deep);
+  background:radial-gradient(90% 60% at 20% 0%,#fff 0%,transparent 60%),linear-gradient(170deg,var(--bg1),var(--bg2)) var(--bg2)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg1)}
+.orb{position:fixed;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none}
+.o1{width:260px;height:260px;background:#cdb6fb;top:-60px;right:-70px}
+.o2{width:300px;height:300px;background:#efe6ff;bottom:-90px;left:-90px}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.f{position:absolute;bottom:-50px;opacity:0;animation:rise linear forwards}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-115vh) translateX(var(--dx)) rotate(var(--r));opacity:0}}
+.pearl{border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0%,#f3ecff 35%,#c2a6f5 100%);box-shadow:0 4px 10px rgba(130,80,210,.25)}
+.bowf{width:34px;height:20px}
+.spark{color:var(--gold);text-shadow:0 0 8px #fff}
+main{position:relative;height:100%;perspective:1100px}
+.screen{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:22px;overflow-y:auto}
+.screen.on{display:flex;animation:in .9s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.card{width:100%;max-width:400px;margin:auto;text-align:center;padding:34px 26px 30px;border-radius:32px;
+  background:linear-gradient(160deg,rgba(255,255,255,.8),rgba(243,236,255,.55));border:1.5px solid #fff;
+  box-shadow:0 30px 60px -20px rgba(130,80,210,.35),0 2px 0 #fff inset;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;flex-direction:column;align-items:center;gap:20px;transform-style:preserve-3d;transition:transform .2s ease-out}
+.script{font-family:"Pinyon Script",cursive;font-weight:400;margin:0;color:var(--pink);line-height:1.15;text-shadow:0 2px 0 #fff}
+h1.script{font-size:clamp(2.3rem,11vw,3.1rem)}
+h2.script{font-size:clamp(2.4rem,11.5vw,3.3rem)}
+.msg{margin:0;font-size:clamp(1rem,4.3vw,1.2rem);line-height:1.65;font-weight:500;min-height:11em;white-space:pre-line;display:flex;align-items:center;justify-content:center}
+.sub{margin:0;color:var(--soft);font-size:.95rem;font-weight:500;min-height:1.5em}
+.to{margin:0;color:var(--soft);font-size:.85rem;letter-spacing:.04em}
+.row{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:130px}
+button{font:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.3,1.5,.5,1),box-shadow .15s}
+.yes{padding:15px 32px;border-radius:999px;font-weight:600;font-size:1.05rem;color:#fff;
+  background:linear-gradient(180deg,var(--pink2),var(--pink));box-shadow:0 6px 0 #7d4bcf,0 14px 26px rgba(164,113,232,.45),0 2px 0 rgba(255,255,255,.6) inset}
+.yes:active{box-shadow:0 2px 0 #7d4bcf,0 6px 14px rgba(164,113,232,.4);translate:0 4px}
+.no{padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;color:var(--soft);background:#fff;border:1.5px solid #d9c8fa;box-shadow:0 4px 0 #e6dafc}
+.next{padding:13px 30px;border-radius:999px;font-weight:600;color:#fff;background:linear-gradient(180deg,var(--pink2),var(--pink));box-shadow:0 5px 0 #7d4bcf,0 10px 20px rgba(164,113,232,.35)}
+.next:active{translate:0 3px;box-shadow:0 2px 0 #7d4bcf}
+.dots{display:flex;gap:7px}.dots i{width:7px;height:7px;border-radius:50%;background:#d9c8fa;transition:.4s}.dots i.a{background:var(--pink);transform:scale(1.35)}
+.line{opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease}.line.show{opacity:1;transform:none}
+.tiny{background:none;color:#a590cc;font-size:.8rem;text-decoration:underline;padding:6px;box-shadow:none}
+a.sms{display:inline-block;text-decoration:none;padding:15px 34px;border-radius:999px;font-weight:600;color:#fff;background:linear-gradient(180deg,var(--pink2),var(--pink));box-shadow:0 6px 0 #7d4bcf,0 14px 26px rgba(164,113,232,.45)}
+.bow{width:96px;height:58px;filter:drop-shadow(0 6px 8px rgba(130,80,210,.35))}
+.scene{perspective:700px;height:130px;width:130px;display:grid;place-items:center}
+.heart3d{position:relative;width:110px;height:110px;transform-style:preserve-3d;animation:spin 7s linear infinite}
+.heart3d span{position:absolute;inset:0;display:grid;place-items:center;font-size:104px;line-height:1;font-family:Georgia,serif}
+@keyframes spin{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(360deg)}}
+.float{animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.line{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6bdfa"/><stop offset="1" stop-color="#A471E8"/></linearGradient>
+<g id="bow"><path d="M50 30C30 0 4 4 7 28 10 52 32 54 50 30Z" fill="url(#bg)"/><path d="M50 30C70 0 96 4 93 28 90 52 68 54 50 30Z" fill="url(#bg)"/><path d="M46 38 34 58 46 52 50 40ZM54 38 66 58 54 52 50 40Z" fill="#b58cf0"/><ellipse cx="50" cy="30" rx="8" ry="9.5" fill="#8e5ae0"/><path d="M16 22C22 14 34 14 42 26" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M84 22C78 14 66 14 58 26" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+</defs></svg>
+<div class="orb o1"></div><div class="orb o2"></div>
+<div id="fx" aria-hidden="true"></div>
+<main id="stage">
+
+<section class="screen on" id="s0"><div class="card">
+  <svg class="bow float" viewBox="0 0 100 60"><use href="#bow"/></svg>
+  <div class="scene"><div class="heart3d" id="h3"></div></div>
+  <p class="to">Pour Maimouna Mariane Mané</p>
+  <h1 class="script">Maimouna, j’ai une surprise pour toi</h1>
+  <p class="sub" id="cap0">Elle est faite rien que pour toi.</p>
+  <div class="row"><button class="yes" id="y0">Oui, je suis prête</button><button class="no" id="n0">Non</button></div>
+</div></section>
+
+<section class="screen" id="s1"><div class="card">
+  <svg class="bow float" viewBox="0 0 100 60" style="width:64px;height:38px"><use href="#bow"/></svg>
+  <p class="msg line" id="txt"></p>
+  <div class="dots" id="dots"></div>
+  <button class="next" id="nx">Continuer</button>
+</div></section>
+
+<section class="screen" id="s2"><div class="card">
+  <svg class="bow float" viewBox="0 0 100 60"><use href="#bow"/></svg>
+  <h2 class="script">Maimouna, veux-tu réécrire l’histoire&nbsp;?</h2>
+  <p class="msg" style="min-height:0;font-size:1.1rem;color:var(--soft)">Nous donner une vraie chance, à ton rythme.</p>
+  <p class="sub" id="cap2"></p>
+  <div class="row"><button class="yes" id="y2">Oui, réécrivons-la</button><button class="no" id="n2">J’ai besoin de temps</button></div>
+  <button class="tiny" id="out">Pas pour l’instant</button>
+</div></section>
+
+<section class="screen" id="s3"><div class="card">
+  <div class="scene"><div class="heart3d" id="h4"></div></div>
+  <h2 class="script">Merci, Maimouna</h2>
+  <p class="msg" style="min-height:0">Tu viens de me rendre plus heureux que tu ne l’imagines. Cette fois, on écrit la suite ensemble, une page à la fois.</p>
+  <a class="sms" href="sms:?&body=Oui.%20R%C3%A9%C3%A9crivons%20l%E2%80%99histoire.%20%E2%99%A5">Me répondre</a>
+</div></section>
+
+<section class="screen" id="s4"><div class="card">
+  <h2 class="script">Merci d’avoir lu</h2>
+  <p class="msg" style="min-height:0">Je respecte ta réponse, vraiment. Prends soin de toi, Maimouna. Je te souhaite tout ce qu’il y a de plus beau.</p>
+</div></section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const pages=[
+"Maimouna Mariane,\n\nIl est étrange comme certaines pensées traversent le temps sans faire de bruit. Elles ne réclament rien, ne troublent rien ; elles sont simplement là, à la faveur d’un instant.",
+"Je ne sais s’il convient toujours de donner une voix à ce que l’on garde en soi. Mais il est des silences auxquels quelques mots, pour une fois, ne sauraient faire grand tort.",
+"Je n’écris point pour obtenir une réponse, ni pour appeler ton attention sur ce qui fut. Je voulais seulement laisser parvenir jusqu’à toi une pensée demeurée sincère.",
+"L’avenir appartient à ses propres mystères. Nul ne saurait prétendre connaître les chemins qu’il nous réserve, ni les circonstances qui peuvent, un jour, rapprocher ce que la vie a conduit ailleurs.",
+"S’il devait exister un autre chapitre, qu’il naisse librement, sans contrainte et sans dessein imposé. Les choses les plus sincères ne gagnent rien à être forcées.",
+"Reçois donc ces quelques lignes sans autre obligation que celle de les lire si tu le souhaites. Ce que tu as été pour moi n’a rien perdu de sa force : ta douceur, ta lumière, ta façon de rendre les instants simples inoubliables demeurent.",
+"Si un jour ton cœur te conduit à revenir, sache que je t’aimerai avec plus de justesse et de sérénité, et que tu seras accueillie avec tout le respect et toute la tendresse que tu mérites.\n\nPrends soin de toi."
+];
+let cur="s0";
+function go(id){$(cur).classList.remove("on");$(id).classList.add("on");cur=id}
+
+/* 3D heart: stacked layers */
+function heart3d(el){
+  for(let i=0;i<15;i++){
+    const s=document.createElement("span");s.textContent="♥︎";
+    s.style.transform="translateZ("+((i-7)*3)+"px)";
+    const l=44+i*1.6;s.style.color="hsl(265,75%,"+l+"%)";
+    if(i===14)s.style.textShadow="0 0 18px rgba(255,255,255,.9)";
+    el.appendChild(s);
+  }
+}
+heart3d($("h3"));heart3d($("h4"));
+
+/* floating decor */
+const fx=$("fx");
+function deco(burst){
+  const e=document.createElement("span");const k=Math.random();
+  e.className="f";
+  if(k<.3){e.className+=" pearl";const s=10+Math.random()*14;e.style.width=e.style.height=s+"px"}
+  else if(k<.55){e.className+=" spark";e.textContent="✦";e.style.fontSize=(10+Math.random()*14)+"px"}
+  else if(k<.75){e.className+=" bowf";e.innerHTML='<svg viewBox="0 0 100 60" width="100%" height="100%"><use href="#bow"/></svg>'}
+  else{e.textContent="♥";e.style.color="#C3A0F3";e.style.fontSize=(12+Math.random()*(burst?24:14))+"px"}
+  e.style.left=Math.random()*100+"%";
+  e.style.setProperty("--dx",(Math.random()*90-45)+"px");e.style.setProperty("--r",(Math.random()*80-40)+"deg");
+  e.style.animationDuration=(burst?3+Math.random()*3:9+Math.random()*7)+"s";
+  fx.appendChild(e);setTimeout(()=>e.remove(),16000);
+}
+setInterval(()=>deco(false),1100);for(let i=0;i<6;i++)setTimeout(()=>deco(false),i*250);
+
+/* gentle 3D tilt */
+const st=$("stage");
+st.addEventListener("pointermove",ev=>{
+  const c=document.querySelector(".screen.on .card");if(!c)return;
+  const x=ev.clientX/innerWidth-.5,y=ev.clientY/innerHeight-.5;
+  c.style.transform="rotateY("+x*8+"deg) rotateX("+(-y*8)+"deg)";
+});
+st.addEventListener("pointerleave",()=>{const c=document.querySelector(".screen.on .card");if(c)c.style.transform=""});
+
+/* grow-yes */
+function grow(yId,nId,capId,caps){
+  let n=0;const y=$(yId),no=$(nId),cap=$(capId);
+  no.onclick=()=>{
+    n++;
+    y.style.transform="scale("+Math.min(1+n*.2,2.1)+")";
+    no.style.transform="scale("+Math.max(1-n*.13,.5)+")";
+    if(n>=caps.length){no.textContent="Bon… oui ♡";no.onclick=()=>y.click();cap.textContent="Ton cœur a déjà répondu.";return}
+    cap.textContent=caps[n-1];
+  };
+}
+grow("y0","n0","cap0",["Vraiment ? 🥺","Le Oui prend un peu de place…","Il s’impose avec élégance.","Il ne reste presque que lui."]);
+grow("y2","n2","cap2",["Prends le temps qu’il te faut. Ton cœur sait peut-être déjà.","Je respecte ton rythme, quel qu’il soit.","Une chance, pour nous deux.","Alors… ?"]);
+
+/* letter */
+let p=0;const txt=$("txt"),dots=$("dots");
+pages.forEach(()=>dots.appendChild(document.createElement("i")));
+function show(){
+  txt.classList.remove("show");
+  setTimeout(()=>{txt.textContent=pages[p];[...dots.children].forEach((d,i)=>d.classList.toggle("a",i===p));
+    $("nx").textContent=p===pages.length-1?"Une dernière chose":"Continuer";
+    requestAnimationFrame(()=>txt.classList.add("show"))},p?400:0);
+}
+$("y0").onclick=()=>{go("s1");show()};
+$("nx").onclick=()=>{p++;if(p>=pages.length){go("s2");return}show()};
+$("y2").onclick=()=>{go("s3");for(let i=0;i<50;i++)setTimeout(()=>deco(true),i*80)};
+$("out").onclick=()=>go("s4");
+</script>
+</body>
+</html>
